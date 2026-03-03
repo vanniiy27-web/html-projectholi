@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Holi</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(45deg, #ff4e50, #f9d423, #24c6dc, #ab47bc);
+        background-size: 400% 400%;
+        animation: gradientBG 8s ease infinite;
+        text-align: center;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      h1 {
+        font-size: 40px;
+        color: #e91e63;
+        margin-bottom: 20px;
+      }
+
+      button {
+        margin: 10px 5px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .lyrics-btn {
+        background: #ff9800;
+        color: white;
+      }
+      .wish-btn {
+        background: #9c27b0;
+        color: white;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+        opacity: 0.9;
+      }
+
+      .lyrics,
+      .wish {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 15px;
+        display: none;
+      }
+
+      .lyrics {
+        background: #fff3cd;
+      }
+
+      .wish {
+        background: #e1bee7;
+        font-weight: bold;
+      }
+
+      .colors {
+        margin-top: 20px;
+        font-size: 30px;
+        animation: spin 6s linear infinite;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🌸 Happy Holi 🌸</h1>
+      <p>Festival of Colors, Love & Happiness 🎨</p>
+
+      <button class="lyrics-btn" onclick="toggleLyrics()">
+        Show/Hide Holi Song Lyrics 🎶
+      </button>
+      <button class="wish-btn" onclick="generateWish()">
+        Generate Unique Wish ✨
+      </button>
+
+      <div class="lyrics" id="lyricsBox">
+        <h3>🎵 Holi Special Song Lyrics 🎵</h3>
+        <p>
+          Rang barse bheege chunar wali... 🎨<br />
+          Holi ke din dil khil jaate hain,<br />
+          Rangon mein rang mil jaate hain... 💛<br />
+          Gile shikwe bhool ke dosto,<br />
+          Dushman bhi gale mil jaate hain! ❤️
+        </p>
+      </div>
+
+      <div class="wish" id="wishBox"></div>
+
+      <div class="colors">🎨 🌈 💜 💛 💚</div>
+    </div>
+
+    <script>
+      function toggleLyrics() {
+        var box = document.getElementById("lyricsBox");
+        box.style.display = box.style.display === "block" ? "none" : "block";
+      }
+
+      function generateWish() {
+        var wishes = [
+          "May your life be filled with unlimited colors of success and happiness! 🌈",
+          "This Holi, splash love, spread smiles and paint your dreams bright! 🎨",
+          "Let every color of Holi bring new energy and positivity into your life! ✨",
+          "May your Holi be brighter than sunshine and sweeter than gujiya! 💖",
+          "Burn negativity in Holika and welcome positivity with colors! 🔥🌸",
+        ];
+
+        var randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+        var wishBox = document.getElementById("wishBox");
+        wishBox.style.display = "block";
+        wishBox.innerHTML = "🌈 Your Special Holi Wish 🌈<br><br>" + randomWish;
+      }
+    </script>
+  </body>
+</html>
